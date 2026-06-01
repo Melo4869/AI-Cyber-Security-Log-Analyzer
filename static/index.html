@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Security Log Analyzer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="label">SQLite RAG Console</p>
+      <h1>Security Log Analyzer</h1>
+    </div>
+    <div class="service-status">
+      <span id="statusLight"></span>
+      <strong id="statusText">Checking</strong>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="workbench">
+      <div class="section-title">
+        <div>
+          <p class="label">Log Input</p>
+          <h2>Paste or Upload</h2>
+        </div>
+        <button id="loadSample" class="tool-button" type="button" title="Load sample log">Sample</button>
+      </div>
+
+      <label class="upload-zone" for="fileInput">
+        <input id="fileInput" type="file" accept=".log,.txt">
+        <span>Choose a log file</span>
+        <small id="fileLabel">Apache, Nginx, auth, or app logs</small>
+      </label>
+
+      <textarea id="logText" spellcheck="false" placeholder="Paste raw log text here"></textarea>
+
+      <div class="settings-row">
+        <label class="slider">
+          <span>Top CVEs</span>
+          <input id="topK" type="range" min="1" max="10" value="4">
+          <strong id="topKLabel">4</strong>
+        </label>
+
+        <label class="switch">
+          <input id="useLlm" type="checkbox">
+          <span></span>
+          <strong>Use LLM</strong>
+        </label>
+      </div>
+
+      <button id="analyze" class="run-button" type="button">Analyze</button>
+    </section>
+
+    <section class="results">
+      <div class="section-title">
+        <div>
+          <p class="label">Results</p>
+          <h2>Incident View</h2>
+        </div>
+        <div id="riskBadge" class="risk-badge">Idle</div>
+      </div>
+
+      <div class="stats">
+        <div><span>Lines</span><strong id="lineCount">0</strong></div>
+        <div><span>Evidence</span><strong id="evidenceCount">0</strong></div>
+        <div><span>Matches</span><strong id="matchCount">0</strong></div>
+      </div>
+
+      <nav class="tabs" aria-label="Result sections">
+        <button class="tab active" data-target="reportPanel" type="button">Report</button>
+        <button class="tab" data-target="matchPanel" type="button">CVE Matches</button>
+        <button class="tab" data-target="evidencePanel" type="button">Evidence</button>
+      </nav>
+
+      <section id="reportPanel" class="tab-panel active">
+        <article id="report" class="report empty">Run an analysis to see the report.</article>
+      </section>
+
+      <section id="matchPanel" class="tab-panel">
+        <div id="matches" class="match-list"></div>
+      </section>
+
+      <section id="evidencePanel" class="tab-panel">
+        <pre id="evidence" class="evidence-list">No evidence yet.</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
